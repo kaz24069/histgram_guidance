@@ -1,4 +1,4 @@
-## AHistgram Guidance
+## Histgram Guidance
 
 ## Requirements
 

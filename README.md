@@ -11,7 +11,7 @@
 
 ## Create enviroments
 ```.bash
-sh docker.build.sh # build docker image
+sh docker/build.sh # build docker image
 sh docker/run.sh # run dokcer container
 # sh docker/exec.sh # Dive into docker container
 # sh docker/stop.sh # stop docker container

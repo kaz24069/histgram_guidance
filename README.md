@@ -1,4 +1,4 @@
-## Active Data Augmentation on Generative Models
+## AHistgram Guidance
 
 ## Requirements
 

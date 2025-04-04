@@ -19,7 +19,7 @@ def main(args):
     pipe = HistgramGuidedDiffusion.from_pretrained("google/ddpm-ema-church-256").to("cuda") # you can replace DDPMPipeline with DDIMPipeline or PNDMPipeline for faster inference
 
     # open refference images
-    cp = load_palette_yaml(f'./src/cpg/hist_ddpm/config/{args.palette}.yaml')
+    cp = load_palette_yaml(f'./hist_ddpm/config/{args.palette}.yaml')
     cp_image = palette_to_image(cp)
 
     # seed

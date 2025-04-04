@@ -19,7 +19,8 @@ import torch
 import torch.nn.functional as F
 from diffusers.utils.torch_utils import randn_tensor
 from diffusers.pipelines.pipeline_utils import DiffusionPipeline, ImagePipelineOutput
-from src.cpg.histgram.differentiable_histogram import differentiable_histogram
+from histgram.differentiable_histogram import differentiable_histogram
+ #from src.cpg.histgram.differentiable_histogram import differentiable_histogram
 
 class HistgramGuidedDiffusion(DiffusionPipeline):
     r"""

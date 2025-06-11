@@ -44,8 +44,6 @@ RUN rm get-pip.py
 RUN pip install --upgrade pip
 
 # Install Python library
-# COPY requirements.txt /
-# RUN pip install -r /requirements.txt
-RUN pip install numpy matplotlib pandas seaborn scipy natsort pyyaml scikit-learn tensorboard omegaconf transformers
+RUN pip install numpy matplotlib pandas seaborn scipy natsort scikit-learn tensorboard opencv-python accelerate
 RUN pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
-RUN pip install --upgrade diffusers[torch]
+RUN pip install diffusers

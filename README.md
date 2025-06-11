@@ -16,5 +16,3 @@ sh docker/run.sh # run dokcer container
 # sh docker/exec.sh # Dive into docker container
 # sh docker/stop.sh # stop docker container
 ```
-
-Note: We modified some codes in `diffusers` therefore you don't install original version of `diffusers`. (Our `diffusers` was based on `v0.21.0-release`)

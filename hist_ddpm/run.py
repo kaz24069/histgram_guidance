@@ -1,14 +1,18 @@
 import argparse
+import os
 from pathlib import Path
 import math
-from PIL import Image
+import sys
 
 import torch
 from torchvision import transforms
 from diffusers.utils import make_image_grid
 
 from pipeline import  HistgramGuidedDiffusion
-from color_palatte import load_palette_yaml, palette_to_image
+
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../")))
+from color_palatte.color_palatte import load_palette_yaml, palette_to_image
 
 def has_int_squareroot(num):
     return (math.sqrt(num) ** 2) == num
@@ -19,7 +23,7 @@ def main(args):
     pipe = HistgramGuidedDiffusion.from_pretrained("google/ddpm-ema-church-256").to("cuda") # you can replace DDPMPipeline with DDIMPipeline or PNDMPipeline for faster inference
 
     # open refference images
-    cp = load_palette_yaml(f'./src/cpg/hist_ddpm/config/{args.palette}.yaml')
+    cp = load_palette_yaml(args.color_palatte)
     cp_image = palette_to_image(cp)
 
     # seed
@@ -43,6 +47,7 @@ def main(args):
         guidance_scale =  args.guidance_scale,
         use_grad_norm = args.use_grad_norm,
         generator = generator,
+        num_inference_steps = args.num_inference_steps
         ).images
 
     # save image
@@ -57,6 +62,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--output_dir', default='./expr/color/hist_ddpm/', type=str)
+    parser.add_argument('--color_palatte', default='config/natural.yaml')
     parser.add_argument('--seed', default=0, type=int)
     parser.add_argument('--palette', default='natural', type=str)
     parser.add_argument('--batch_size', default=4, type=int)
@@ -66,6 +72,7 @@ if __name__ == '__main__':
     parser.add_argument('--guidance_scale', default=10, type=float)
     parser.add_argument('--use_grad_norm', default=1, type=int)
     parser.add_argument('--scale_type', default='variance', type=str)
+    parser.add_argument('--num_inference_steps', default=25, type=int)
 
     args = parser.parse_args()
 

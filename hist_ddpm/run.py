@@ -51,21 +51,26 @@ def main(args):
         ).images
 
     # save image
-    if has_int_squareroot(args.batch_size):
-        save_path = args.output_dir / f'seed={args.seed}_batch={args.batch_size}_guidance_scale={args.guidance_scale}_bins={args.bins}_norm={args.use_grad_norm}_scale_type={args.scale_type}.png'
-        grid_image = make_image_grid(images, rows=int(math.sqrt(args.batch_size)), cols=int(math.sqrt(args.batch_size)))
-        grid_image.save(save_path)
-    else:
-        raise NotImplementedError
+    for i, image in enumerate(images):
+    # 各画像のファイル名を指定
+    # オリジナルのファイル名から関連情報を含めることができます
+        save_path = args.output_dir / f'seed={args.seed}_guidance_scale={args.guidance_scale}_bins={args.bins}_norm={args.use_grad_norm}_scale_type={args.scale_type}_image_{i:03d}.png'
+        image.save(save_path)
+    #if has_int_squareroot(args.batch_size):
+    #    save_path = args.output_dir / f'seed={args.seed}_batch={args.batch_size}_guidance_scale={args.guidance_scale}_bins={args.bins}_norm={args.use_grad_norm}_scale_type={args.scale_type}.png'
+    #    grid_image = make_image_grid(images, rows=int(math.sqrt(args.batch_size)), cols=int(math.sqrt(args.batch_size)))
+    #    grid_image.save(save_path)
+    #else:
+    #    raise NotImplementedError
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
 
     parser.add_argument('--output_dir', default='./expr/color/hist_ddpm/', type=str)
-    parser.add_argument('--color_palatte', default='config/natural.yaml')
+    parser.add_argument('--color_palatte', default='config/greyandblue.yaml')
     parser.add_argument('--seed', default=0, type=int)
-    parser.add_argument('--palette', default='natural', type=str)
-    parser.add_argument('--batch_size', default=4, type=int)
+    parser.add_argument('--palette', default='greyandblue', type=str)
+    parser.add_argument('--batch_size', default=8, type=int)
     parser.add_argument('--bins', default=256, type=int)
     parser.add_argument('--max_val', default=1, type=float)
     parser.add_argument('--min_val', default=0, type=float)
